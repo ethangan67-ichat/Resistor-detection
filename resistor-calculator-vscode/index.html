@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resistor Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>⚡ Resistor Color Calculator</h1>
+  <p class="subtitle">Select the resistor band type and colours to calculate its resistance</p>
+
+  <!-- Optional image reference -->
+  <div class="upload-section">
+    <div class="upload-box" id="upload-box">
+      <div class="upload-icon">🖼️</div>
+      <div class="upload-label">
+        Upload a resistor image for reference
+      </div>
+
+      <button class="upload-btn" id="choose-image-btn" type="button">
+        📁 Choose Image
+      </button>
+
+      <input type="file" id="file-input" accept="image/*">
+    </div>
+
+    <div class="img-preview-wrap" id="img-preview-wrap">
+      <img id="img-preview" src="" alt="Resistor preview">
+      <button class="remove-img" id="remove-image-btn" type="button" title="Remove image">
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- Band selector -->
+  <div class="band-tabs">
+    <button class="band-tab" data-bands="3" type="button">3-Band</button>
+    <button class="band-tab active" data-bands="4" type="button">4-Band</button>
+    <button class="band-tab" data-bands="5" type="button">5-Band</button>
+  </div>
+
+  <!-- Resistor visual -->
+  <div class="resistor-wrap">
+    <svg id="res-svg" viewBox="0 0 500 110" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <clipPath id="body-clip">
+          <rect x="85" y="18" width="330" height="66" rx="12"></rect>
+        </clipPath>
+      </defs>
+
+      <line x1="0" y1="55" x2="85" y2="55"
+            stroke="#8b949e" stroke-width="3.5" stroke-linecap="round"></line>
+
+      <line x1="415" y1="55" x2="500" y2="55"
+            stroke="#8b949e" stroke-width="3.5" stroke-linecap="round"></line>
+
+      <rect x="87" y="22" width="328" height="66" rx="12" fill="#00000044"></rect>
+      <rect x="85" y="18" width="330" height="66" rx="12" fill="#d4bc8a"></rect>
+      <rect x="85" y="18" width="330" height="33" rx="12"
+            fill="#ddc99a" opacity=".5"></rect>
+
+      <g id="bands-g" clip-path="url(#body-clip)"></g>
+
+      <rect x="85" y="18" width="330" height="66" rx="12"
+            fill="none" stroke="#b8a070" stroke-width="1.5"></rect>
+    </svg>
+  </div>
+
+  <!-- Band colour pickers -->
+  <div class="bands-row" id="bands-row"></div>
+
+  <!-- Result -->
+  <div class="result-card">
+    <div class="res-val" id="res-val">—</div>
+    <div class="res-formula" id="res-formula"></div>
+    <div class="res-tol" id="res-tol">
+      Select all band colours to calculate
+    </div>
+
+    <button class="save-btn" id="save-btn" type="button" disabled>
+      💾 Save Result
+    </button>
+  </div>
+
+  <!-- Saved results -->
+  <div class="saved-wrap">
+    <div class="saved-head">
+      <div class="saved-title">📋 Saved Results</div>
+      <button class="clear-btn" id="clear-all-btn" type="button">
+        Clear All
+      </button>
+    </div>
+
+    <div id="saved-list"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
